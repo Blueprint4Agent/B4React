@@ -1,7 +1,7 @@
 {
     "repository": "https://github.com/Blueprint4Agent/B4FastAPI",
-    "path": "contracts/openapi.json",
+    "path": "src/contracts/openapi.json",
     "apiVersion": "0.1.0",
-    "commit": "60808d78bcdc8f6b799b89814af59cf66a4e9fa0",
-    "note": "Adopt session-bound cookie refresh CSRF bootstrap, request header and CSRF_INVALID error from the immutable provider source commit."
+    "commit": "82e37763bb2b0db09bf67b41a1f0bc90d27d8d58",
+    "note": "Adopt strict JSON requests, profile PATCH constraints, photo errors and shared acknowledgement schemas."
 }

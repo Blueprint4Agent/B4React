@@ -17,6 +17,13 @@ prove runtime behavior compatibility. Existing refresh-token and realtime limita
 in that baseline remain unchanged. A shared provider-neutral contract repository can
 be introduced when the Spring Boot provider is implemented.
 
+## JSON requests and authentication responses
+
+Send only declared JSON fields. A profile patch needs at least one change. Omit an
+unchanged name and use the photo endpoints for uploads and removals. The message
+and verification-code responses share schemas across authentication flows.
+Photo reads report query validation errors separately from upload failures.
+
 ## Admin user directory
 
 `GET /api/v1/auth/admin/users` requires the current database role `admin`, including
