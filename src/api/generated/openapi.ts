@@ -1800,6 +1800,11 @@ export interface components {
             /** Status */
             status: string;
         };
+        /** BillingWebhookResponse */
+        BillingWebhookResponse: {
+            /** Status */
+            status: string;
+        };
         /** Body_oauth_token_login_api_v1_auth_token_post */
         Body_oauth_token_login_api_v1_auth_token_post: {
             /** Client Id */
@@ -1823,15 +1828,6 @@ export interface components {
             scope: string;
             /** Username */
             username: string;
-        };
-        /** Body_refresh_token_api_v1_auth_refresh_post */
-        Body_refresh_token_api_v1_auth_refresh_post: {
-            /** Refresh Token */
-            refresh_token?: string | null;
-            /** Session Id */
-            session_id?: string | null;
-            /** User Id */
-            user_id?: number | null;
         };
         /** ChangePasswordForm */
         ChangePasswordForm: {
@@ -1873,13 +1869,6 @@ export interface components {
             /** Csrf Token */
             csrf_token: string;
         };
-        /** DeleteAccountCodeResponse */
-        DeleteAccountCodeResponse: {
-            /** Expires In */
-            expires_in: number;
-            /** Retry After */
-            retry_after: number;
-        };
         /** DeleteAccountForm */
         DeleteAccountForm: {
             /** Code */
@@ -1891,11 +1880,6 @@ export interface components {
         ForgotPasswordForm: {
             /** Email */
             email: string;
-        };
-        /** ForgotPasswordResponse */
-        ForgotPasswordResponse: {
-            /** Message */
-            message: string;
         };
         /** HTTPValidationError */
         HTTPValidationError: {
@@ -2182,6 +2166,11 @@ export interface components {
             token_type: string;
             user: components["schemas"]["UserResponse"];
         };
+        /** MessageResponse */
+        MessageResponse: {
+            /** Message */
+            message: string;
+        };
         /**
          * OAuthProvider
          * @enum {string}
@@ -2264,6 +2253,15 @@ export interface components {
             | components["schemas"]["PingEvent"]
             | components["schemas"]["APIKeyEvent"]
             | components["schemas"]["InboxChangedEvent"];
+        /** RefreshForm */
+        RefreshForm: {
+            /** Refresh Token */
+            refresh_token?: string | null;
+            /** Session Id */
+            session_id?: string | null;
+            /** User Id */
+            user_id?: number | null;
+        };
         /** RefreshResponse */
         RefreshResponse: {
             /** Access Token */
@@ -2281,22 +2279,12 @@ export interface components {
             /** Email */
             email: string;
         };
-        /** ResendVerificationResponse */
-        ResendVerificationResponse: {
-            /** Message */
-            message: string;
-        };
         /** ResetPasswordForm */
         ResetPasswordForm: {
             /** Password */
             password: string;
             /** Token */
             token: string;
-        };
-        /** ResetPasswordResponse */
-        ResetPasswordResponse: {
-            /** Message */
-            message: string;
         };
         /** SignupForm */
         SignupForm: {
@@ -2328,13 +2316,7 @@ export interface components {
              */
             location?: string | null;
             /** Name */
-            name?: string | null;
-            /**
-             * Profile Image Url
-             * @deprecated
-             * @description Use PUT/DELETE /auth/me/photo; legacy PATCH photo writes are rejected.
-             */
-            profile_image_url?: string | null;
+            name?: string;
         };
         /** UserResponse */
         UserResponse: {
@@ -2399,6 +2381,13 @@ export interface components {
             /** Error Type */
             type: string;
         };
+        /** VerificationCodeResponse */
+        VerificationCodeResponse: {
+            /** Expires In */
+            expires_in: number;
+            /** Retry After */
+            retry_after: number;
+        };
         /** VerifyAccountCodeForm */
         VerifyAccountCodeForm: {
             /** Code */
@@ -2448,14 +2437,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "ADMIN_DEMO_DISABLED",
-                     *         "message": "Demo is not available."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AdminErrorResponse"];
                 };
             };
@@ -2474,14 +2455,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "ADMIN_DEMO_FAILED",
-                     *         "message": "Unable to load demo data."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AdminErrorResponse"];
                 };
             };
@@ -2517,14 +2490,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "ADMIN_DEMO_DISABLED",
-                     *         "message": "Demo is not available."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AdminErrorResponse"];
                 };
             };
@@ -2552,14 +2517,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "ADMIN_DEMO_FAILED",
-                     *         "message": "Unable to load demo data."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AdminErrorResponse"];
                 };
             };
@@ -2611,14 +2568,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "USER_NOT_FOUND",
-                     *         "message": "User not found."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -2637,14 +2586,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "ADMIN_STATUS_FAILED",
-                     *         "message": "Unable to inspect server status."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AdminErrorResponse"];
                 };
             };
@@ -2696,14 +2637,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "USER_NOT_FOUND",
-                     *         "message": "User not found."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -2768,14 +2701,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "USER_NOT_FOUND",
-                     *         "message": "User not found."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -2785,14 +2710,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "API_KEY_NAME_ALREADY_EXISTS",
-                     *         "message": "API key name already exists."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["APIKeyErrorResponse"];
                 };
             };
@@ -2811,14 +2728,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "API_KEY_CREATE_FAILED",
-                     *         "message": "Failed to create API key."
-                     *       }
-                     *     }
-                     */
                     "application/json":
                         | components["schemas"]["APIKeyErrorResponse"]
                         | components["schemas"]["InternalErrorResponse"];
@@ -2971,14 +2880,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "API_KEY_UPDATE_FAILED",
-                     *         "message": "Failed to update API key state."
-                     *       }
-                     *     }
-                     */
                     "application/json":
                         | components["schemas"]["APIKeyErrorResponse"]
                         | components["schemas"]["InternalErrorResponse"];
@@ -3032,14 +2933,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "USER_NOT_FOUND",
-                     *         "message": "User not found."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -3106,14 +2999,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "USER_NOT_FOUND",
-                     *         "message": "User not found."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -3132,14 +3017,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "ADMIN_USERS_FAILED",
-                     *         "message": "Failed to load the user directory."
-                     *       }
-                     *     }
-                     */
                     "application/json":
                         | components["schemas"]["AuthErrorResponse"]
                         | components["schemas"]["InternalErrorResponse"];
@@ -3150,8 +3027,8 @@ export interface operations {
     csrf_token_api_v1_auth_csrf_get: {
         parameters: {
             query?: never;
-            header?: {
-                "x-csrf-bootstrap"?: string | null;
+            header: {
+                "X-CSRF-Bootstrap": "1";
             };
             path?: never;
             cookie?: never;
@@ -3173,14 +3050,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "INVALID_TOKEN",
-                     *         "message": "Invalid refresh token."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -3190,24 +3059,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "LOGIN_DISABLED",
-                     *         "message": "Login is currently disabled."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
-                };
-            };
-            /** @description Validation Error */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
             /** @description Unexpected server error */
@@ -3240,7 +3092,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ForgotPasswordResponse"];
+                    "application/json": components["schemas"]["MessageResponse"];
                 };
             };
             /** @description Forbidden */
@@ -3249,14 +3101,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "LOGIN_DISABLED",
-                     *         "message": "Login is currently disabled."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -3310,14 +3154,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "INVALID_CREDENTIALS",
-                     *         "message": "Incorrect email or password."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -3327,14 +3163,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "LOGIN_DISABLED",
-                     *         "message": "Login is currently disabled."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -3353,17 +3181,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "details": {
-                     *           "remaining_seconds": 120
-                     *         },
-                     *         "error": "ACCOUNT_LOCKED",
-                     *         "message": "Account is temporarily locked."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -3395,9 +3212,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: string;
-                    };
+                    "application/json": components["schemas"]["MessageResponse"];
                 };
             };
             /** @description Unauthorized */
@@ -3428,14 +3243,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "USER_NOT_FOUND",
-                     *         "message": "User not found."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -3496,14 +3303,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "USER_NOT_FOUND",
-                     *         "message": "User not found."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -3544,14 +3343,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "ACCOUNT_DELETE_CODE_INVALID",
-                     *         "message": "The deletion code is invalid, expired or locked. Request a new code after the cooldown."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -3561,14 +3352,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "INVALID_TOKEN",
-                     *         "message": "Invalid refresh token."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -3578,14 +3361,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "INSUFFICIENT_ROLE",
-                     *         "message": "User does not have enough permissions."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -3595,14 +3370,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "USER_NOT_FOUND",
-                     *         "message": "User not found."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -3612,14 +3379,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "ACCOUNT_BILLING_REVIEW_REQUIRED",
-                     *         "message": "Contact the operator to reconcile subscriptions before deleting this account."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -3638,14 +3397,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "ACCOUNT_DELETE_FAILED",
-                     *         "message": "Failed to delete account."
-                     *       }
-                     *     }
-                     */
                     "application/json":
                         | components["schemas"]["AuthErrorResponse"]
                         | components["schemas"]["InternalErrorResponse"];
@@ -3703,14 +3454,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "USER_NOT_FOUND",
-                     *         "message": "User not found."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -3729,14 +3472,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "PROFILE_UPDATE_FAILED",
-                     *         "message": "Failed to update profile."
-                     *       }
-                     *     }
-                     */
                     "application/json":
                         | components["schemas"]["AuthErrorResponse"]
                         | components["schemas"]["InternalErrorResponse"];
@@ -3759,7 +3494,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["DeleteAccountCodeResponse"];
+                    "application/json": components["schemas"]["VerificationCodeResponse"];
                 };
             };
             /** @description Unauthorized */
@@ -3768,14 +3503,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "INVALID_TOKEN",
-                     *         "message": "Invalid refresh token."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -3785,14 +3512,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "INSUFFICIENT_ROLE",
-                     *         "message": "User does not have enough permissions."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -3802,14 +3521,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "USER_NOT_FOUND",
-                     *         "message": "User not found."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -3819,14 +3530,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "ACCOUNT_DELETE_CODE_THROTTLED",
-                     *         "message": "Wait before requesting another deletion code."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -3845,14 +3548,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "ACCOUNT_DELETE_CODE_SEND_FAILED",
-                     *         "message": "Unable to queue the deletion code. Try again later."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -3877,7 +3572,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ResetPasswordResponse"];
+                    "application/json": components["schemas"]["MessageResponse"];
                 };
             };
             /** @description Bad Request */
@@ -3886,14 +3581,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "ACCOUNT_DELETE_CODE_INVALID",
-                     *         "message": "The deletion code is invalid, expired or locked. Request a new code after the cooldown."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -3903,9 +3590,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json":
-                        | components["schemas"]["AuthErrorResponse"]
-                        | components["schemas"]["APIKeyErrorResponse"];
+                    "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
             /** @description Forbidden */
@@ -3914,9 +3599,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json":
-                        | components["schemas"]["AuthErrorResponse"]
-                        | components["schemas"]["APIKeyErrorResponse"];
+                    "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
             /** @description Not Found */
@@ -3925,14 +3608,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "USER_NOT_FOUND",
-                     *         "message": "User not found."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -3951,14 +3626,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "ACCOUNT_DELETE_FAILED",
-                     *         "message": "Failed to delete account."
-                     *       }
-                     *     }
-                     */
                     "application/json":
                         | components["schemas"]["AuthErrorResponse"]
                         | components["schemas"]["InternalErrorResponse"];
@@ -3985,7 +3652,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ResetPasswordResponse"];
+                    "application/json": components["schemas"]["MessageResponse"];
                 };
             };
             /** @description Bad Request */
@@ -3994,14 +3661,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "PASSWORD_CHANGE_CODE_INVALID",
-                     *         "message": "The password change code is invalid, expired or locked."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -4011,9 +3670,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json":
-                        | components["schemas"]["AuthErrorResponse"]
-                        | components["schemas"]["APIKeyErrorResponse"];
+                    "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
             /** @description Forbidden */
@@ -4022,9 +3679,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json":
-                        | components["schemas"]["AuthErrorResponse"]
-                        | components["schemas"]["APIKeyErrorResponse"];
+                    "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
             /** @description Not Found */
@@ -4033,14 +3688,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "USER_NOT_FOUND",
-                     *         "message": "User not found."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -4051,23 +3698,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-            /** @description Too Many Requests */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "PASSWORD_CHANGE_CODE_THROTTLED",
-                     *         "message": "Wait before requesting another password change code."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
             /** @description Unexpected server error */
@@ -4085,14 +3715,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "PASSWORD_CHANGE_CODE_SEND_FAILED",
-                     *         "message": "Unable to queue the password change code."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -4113,24 +3735,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["DeleteAccountCodeResponse"];
-                };
-            };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "PASSWORD_CHANGE_CODE_INVALID",
-                     *         "message": "The password change code is invalid, expired or locked."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["AuthErrorResponse"];
+                    "application/json": components["schemas"]["VerificationCodeResponse"];
                 };
             };
             /** @description Unauthorized */
@@ -4139,9 +3744,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json":
-                        | components["schemas"]["AuthErrorResponse"]
-                        | components["schemas"]["APIKeyErrorResponse"];
+                    "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
             /** @description Forbidden */
@@ -4150,9 +3753,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json":
-                        | components["schemas"]["AuthErrorResponse"]
-                        | components["schemas"]["APIKeyErrorResponse"];
+                    "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
             /** @description Not Found */
@@ -4161,14 +3762,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "USER_NOT_FOUND",
-                     *         "message": "User not found."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -4178,14 +3771,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "PASSWORD_CHANGE_CODE_THROTTLED",
-                     *         "message": "Wait before requesting another password change code."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -4204,14 +3789,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "PASSWORD_CHANGE_CODE_SEND_FAILED",
-                     *         "message": "Unable to queue the password change code."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -4236,7 +3813,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ResetPasswordResponse"];
+                    "application/json": components["schemas"]["MessageResponse"];
                 };
             };
             /** @description Bad Request */
@@ -4245,14 +3822,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "PASSWORD_CHANGE_CODE_INVALID",
-                     *         "message": "The password change code is invalid, expired or locked."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -4262,9 +3831,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json":
-                        | components["schemas"]["AuthErrorResponse"]
-                        | components["schemas"]["APIKeyErrorResponse"];
+                    "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
             /** @description Forbidden */
@@ -4273,9 +3840,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json":
-                        | components["schemas"]["AuthErrorResponse"]
-                        | components["schemas"]["APIKeyErrorResponse"];
+                    "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
             /** @description Not Found */
@@ -4284,14 +3849,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "USER_NOT_FOUND",
-                     *         "message": "User not found."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -4302,23 +3859,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["HTTPValidationError"];
-                };
-            };
-            /** @description Too Many Requests */
-            429: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "PASSWORD_CHANGE_CODE_THROTTLED",
-                     *         "message": "Wait before requesting another password change code."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
             /** @description Unexpected server error */
@@ -4336,14 +3876,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "PASSWORD_CHANGE_CODE_SEND_FAILED",
-                     *         "message": "Unable to queue the password change code."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -4400,74 +3932,22 @@ export interface operations {
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
-            /** @description Conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "PROFILE_PHOTO_CONFLICT",
-                     *         "message": "Profile image changed; refresh and try again."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["AuthErrorResponse"];
-                };
-            };
-            /** @description Content Too Large */
-            413: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "PROFILE_PHOTO_TOO_LARGE",
-                     *         "message": "Profile image exceeds the upload limit."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["AuthErrorResponse"];
-                };
-            };
-            /** @description Unprocessable Content */
+            /** @description Validation Error */
             422: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "PROFILE_PHOTO_INVALID",
-                     *         "message": "Invalid profile image."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["AuthErrorResponse"];
+                    "application/json": components["schemas"]["HTTPValidationError"];
                 };
             };
-            /** @description Internal Server Error */
+            /** @description Unexpected server error */
             500: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "PROFILE_UPDATE_FAILED",
-                     *         "message": "Failed to update profile."
-                     *       }
-                     *     }
-                     */
-                    "application/json":
-                        | components["schemas"]["AuthErrorResponse"]
-                        | components["schemas"]["InternalErrorResponse"];
+                    "application/json": components["schemas"]["InternalErrorResponse"];
                 };
             };
             /** @description Service Unavailable */
@@ -4476,14 +3956,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "PROFILE_PHOTO_UNAVAILABLE",
-                     *         "message": "Profile image storage is unavailable."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -4548,14 +4020,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "PROFILE_PHOTO_CONFLICT",
-                     *         "message": "Profile image changed; refresh and try again."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -4565,14 +4029,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "PROFILE_PHOTO_TOO_LARGE",
-                     *         "message": "Profile image exceeds the upload limit."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -4582,14 +4038,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "PROFILE_PHOTO_INVALID",
-                     *         "message": "Invalid profile image."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -4599,14 +4047,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "PROFILE_UPDATE_FAILED",
-                     *         "message": "Failed to update profile."
-                     *       }
-                     *     }
-                     */
                     "application/json":
                         | components["schemas"]["AuthErrorResponse"]
                         | components["schemas"]["InternalErrorResponse"];
@@ -4618,14 +4058,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "PROFILE_PHOTO_UNAVAILABLE",
-                     *         "message": "Profile image storage is unavailable."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -4686,48 +4118,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "PROFILE_PHOTO_CONFLICT",
-                     *         "message": "Profile image changed; refresh and try again."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["AuthErrorResponse"];
-                };
-            };
-            /** @description Content Too Large */
-            413: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "PROFILE_PHOTO_TOO_LARGE",
-                     *         "message": "Profile image exceeds the upload limit."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["AuthErrorResponse"];
-                };
-            };
-            /** @description Unprocessable Content */
-            422: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "PROFILE_PHOTO_INVALID",
-                     *         "message": "Invalid profile image."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -4737,34 +4127,9 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "PROFILE_UPDATE_FAILED",
-                     *         "message": "Failed to update profile."
-                     *       }
-                     *     }
-                     */
                     "application/json":
                         | components["schemas"]["AuthErrorResponse"]
                         | components["schemas"]["InternalErrorResponse"];
-                };
-            };
-            /** @description Service Unavailable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "PROFILE_PHOTO_UNAVAILABLE",
-                     *         "message": "Profile image storage is unavailable."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
         };
@@ -4787,37 +4152,12 @@ export interface operations {
                     "application/json": components["schemas"]["OAuthProvidersResponse"];
                 };
             };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "OAUTH_PROVIDER_NOT_ENABLED",
-                     *         "message": "The requested OAuth provider is not enabled."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["AuthErrorResponse"];
-                };
-            };
             /** @description Forbidden */
             403: {
                 headers: {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "LOGIN_DISABLED",
-                     *         "message": "Login is currently disabled."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -4827,14 +4167,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "OAUTH_PROVIDER_CONFIG_INVALID",
-                     *         "message": "OAuth provider configuration is invalid."
-                     *       }
-                     *     }
-                     */
                     "application/json":
                         | components["schemas"]["AuthErrorResponse"]
                         | components["schemas"]["InternalErrorResponse"];
@@ -4914,14 +4246,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "OAUTH_PROVIDER_NOT_ENABLED",
-                     *         "message": "The requested OAuth provider is not enabled."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -4931,14 +4255,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "LOGIN_DISABLED",
-                     *         "message": "Login is currently disabled."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -4957,14 +4273,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "OAUTH_PROVIDER_CONFIG_INVALID",
-                     *         "message": "OAuth provider configuration is invalid."
-                     *       }
-                     *     }
-                     */
                     "application/json":
                         | components["schemas"]["AuthErrorResponse"]
                         | components["schemas"]["InternalErrorResponse"];
@@ -4986,7 +4294,7 @@ export interface operations {
         };
         requestBody?: {
             content: {
-                "application/json": components["schemas"]["Body_refresh_token_api_v1_auth_refresh_post"];
+                "application/json": components["schemas"]["RefreshForm"] | null;
             };
         };
         responses: {
@@ -5007,14 +4315,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "INVALID_TOKEN",
-                     *         "message": "Invalid refresh token."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -5024,14 +4324,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "LOGIN_DISABLED",
-                     *         "message": "Login is currently disabled."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -5041,14 +4333,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "USER_NOT_FOUND",
-                     *         "message": "User not found."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -5091,7 +4375,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ResendVerificationResponse"];
+                    "application/json": components["schemas"]["MessageResponse"];
                 };
             };
             /** @description Forbidden */
@@ -5100,14 +4384,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "LOGIN_DISABLED",
-                     *         "message": "Login is currently disabled."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -5150,7 +4426,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": components["schemas"]["ResetPasswordResponse"];
+                    "application/json": components["schemas"]["MessageResponse"];
                 };
             };
             /** @description Unauthorized */
@@ -5159,14 +4435,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "INVALID_TOKEN",
-                     *         "message": "Invalid refresh token."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -5176,14 +4444,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "LOGIN_DISABLED",
-                     *         "message": "Login is currently disabled."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -5193,14 +4453,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "USER_NOT_FOUND",
-                     *         "message": "User not found."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -5252,14 +4504,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "LOGIN_DISABLED",
-                     *         "message": "Login is currently disabled."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -5269,14 +4513,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "EMAIL_ALREADY_EXISTS",
-                     *         "message": "User with this email already exists."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -5295,14 +4531,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "SIGNUP_FAILED",
-                     *         "message": "Failed to create the user account."
-                     *       }
-                     *     }
-                     */
                     "application/json":
                         | components["schemas"]["AuthErrorResponse"]
                         | components["schemas"]["InternalErrorResponse"];
@@ -5338,14 +4566,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "INVALID_CREDENTIALS",
-                     *         "message": "Incorrect email or password."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -5355,14 +4575,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "LOGIN_DISABLED",
-                     *         "message": "Login is currently disabled."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -5381,17 +4593,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "details": {
-                     *           "remaining_seconds": 120
-                     *         },
-                     *         "error": "ACCOUNT_LOCKED",
-                     *         "message": "Account is temporarily locked."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -5434,14 +4635,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "INVALID_TOKEN",
-                     *         "message": "Invalid refresh token."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -5451,14 +4644,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "LOGIN_DISABLED",
-                     *         "message": "Login is currently disabled."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -5468,14 +4653,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "USER_NOT_FOUND",
-                     *         "message": "User not found."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -5521,23 +4698,6 @@ export interface operations {
                     "application/json": components["schemas"]["BillingCardSetupResponse"];
                 };
             };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_INVALID",
-                     *         "message": "Invalid billing webhook."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["BillingErrorResponse"];
-                };
-            };
             /** @description Unauthorized */
             401: {
                 headers: {
@@ -5566,9 +4726,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json":
-                        | components["schemas"]["AuthErrorResponse"]
-                        | components["schemas"]["BillingErrorResponse"];
+                    "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
             /** @description Conflict */
@@ -5577,14 +4735,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_CHECKOUT_CONFLICT",
-                     *         "message": "An existing subscription or another checkout requires attention."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -5612,14 +4762,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_UNAVAILABLE",
-                     *         "message": "Payment provider is temporarily unavailable."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -5629,14 +4771,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_UNAVAILABLE",
-                     *         "message": "Billing webhook is not configured."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -5662,23 +4796,6 @@ export interface operations {
                     "application/json": components["schemas"]["BillingCardSetupStatus"];
                 };
             };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_INVALID",
-                     *         "message": "Invalid billing webhook."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["BillingErrorResponse"];
-                };
-            };
             /** @description Unauthorized */
             401: {
                 headers: {
@@ -5712,23 +4829,6 @@ export interface operations {
                         | components["schemas"]["BillingErrorResponse"];
                 };
             };
-            /** @description Conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_CHECKOUT_CONFLICT",
-                     *         "message": "An existing subscription or another checkout requires attention."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["BillingErrorResponse"];
-                };
-            };
             /** @description Validation Error */
             422: {
                 headers: {
@@ -5753,14 +4853,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_UNAVAILABLE",
-                     *         "message": "Payment provider is temporarily unavailable."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -5770,14 +4862,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_UNAVAILABLE",
-                     *         "message": "Billing webhook is not configured."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -5805,23 +4889,6 @@ export interface operations {
                     "application/json": components["schemas"]["BillingSetupResponse"];
                 };
             };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_INVALID",
-                     *         "message": "Invalid billing webhook."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["BillingErrorResponse"];
-                };
-            };
             /** @description Unauthorized */
             401: {
                 headers: {
@@ -5850,9 +4917,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json":
-                        | components["schemas"]["AuthErrorResponse"]
-                        | components["schemas"]["BillingErrorResponse"];
+                    "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
             /** @description Conflict */
@@ -5861,14 +4926,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_CHECKOUT_CONFLICT",
-                     *         "message": "An existing subscription or another checkout requires attention."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -5896,14 +4953,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_UNAVAILABLE",
-                     *         "message": "Payment provider is temporarily unavailable."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -5913,14 +4962,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_UNAVAILABLE",
-                     *         "message": "Billing webhook is not configured."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -5946,23 +4987,6 @@ export interface operations {
                     "application/json": components["schemas"]["BillingCheckoutStatusResponse"];
                 };
             };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_INVALID",
-                     *         "message": "Invalid billing webhook."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["BillingErrorResponse"];
-                };
-            };
             /** @description Unauthorized */
             401: {
                 headers: {
@@ -6002,14 +5026,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_CHECKOUT_CONFLICT",
-                     *         "message": "An existing subscription or another checkout requires attention."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -6037,14 +5053,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_UNAVAILABLE",
-                     *         "message": "Payment provider is temporarily unavailable."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -6054,14 +5062,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_UNAVAILABLE",
-                     *         "message": "Billing webhook is not configured."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -6083,23 +5083,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BillingConfigResponse"];
-                };
-            };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_INVALID",
-                     *         "message": "Invalid billing webhook."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
             /** @description Unauthorized */
@@ -6130,26 +5113,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json":
-                        | components["schemas"]["AuthErrorResponse"]
-                        | components["schemas"]["BillingErrorResponse"];
-                };
-            };
-            /** @description Conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_CHECKOUT_CONFLICT",
-                     *         "message": "An existing subscription or another checkout requires attention."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["BillingErrorResponse"];
+                    "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
             /** @description Unexpected server error */
@@ -6159,40 +5123,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["InternalErrorResponse"];
-                };
-            };
-            /** @description Bad Gateway */
-            502: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_UNAVAILABLE",
-                     *         "message": "Payment provider is temporarily unavailable."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["BillingErrorResponse"];
-                };
-            };
-            /** @description Service Unavailable */
-            503: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_UNAVAILABLE",
-                     *         "message": "Billing webhook is not configured."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
         };
@@ -6218,23 +5148,6 @@ export interface operations {
                     "application/json": components["schemas"]["BillingInvoicesResponse"];
                 };
             };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_INVALID",
-                     *         "message": "Invalid billing webhook."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["BillingErrorResponse"];
-                };
-            };
             /** @description Unauthorized */
             401: {
                 headers: {
@@ -6268,23 +5181,6 @@ export interface operations {
                         | components["schemas"]["BillingErrorResponse"];
                 };
             };
-            /** @description Conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_CHECKOUT_CONFLICT",
-                     *         "message": "An existing subscription or another checkout requires attention."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["BillingErrorResponse"];
-                };
-            };
             /** @description Validation Error */
             422: {
                 headers: {
@@ -6309,14 +5205,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_UNAVAILABLE",
-                     *         "message": "Payment provider is temporarily unavailable."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -6326,14 +5214,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_UNAVAILABLE",
-                     *         "message": "Billing webhook is not configured."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -6359,23 +5239,6 @@ export interface operations {
                     "application/json": components["schemas"]["BillingInvoiceDetail"];
                 };
             };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_INVALID",
-                     *         "message": "Invalid billing webhook."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["BillingErrorResponse"];
-                };
-            };
             /** @description Unauthorized */
             401: {
                 headers: {
@@ -6409,23 +5272,6 @@ export interface operations {
                         | components["schemas"]["BillingErrorResponse"];
                 };
             };
-            /** @description Conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_CHECKOUT_CONFLICT",
-                     *         "message": "An existing subscription or another checkout requires attention."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["BillingErrorResponse"];
-                };
-            };
             /** @description Validation Error */
             422: {
                 headers: {
@@ -6450,14 +5296,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_UNAVAILABLE",
-                     *         "message": "Payment provider is temporarily unavailable."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -6467,14 +5305,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_UNAVAILABLE",
-                     *         "message": "Billing webhook is not configured."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -6502,23 +5332,6 @@ export interface operations {
                     "application/json": components["schemas"]["BillingPaymentMethodsResponse"];
                 };
             };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_INVALID",
-                     *         "message": "Invalid billing webhook."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["BillingErrorResponse"];
-                };
-            };
             /** @description Unauthorized */
             401: {
                 headers: {
@@ -6547,26 +5360,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json":
-                        | components["schemas"]["AuthErrorResponse"]
-                        | components["schemas"]["BillingErrorResponse"];
-                };
-            };
-            /** @description Conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_CHECKOUT_CONFLICT",
-                     *         "message": "An existing subscription or another checkout requires attention."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["BillingErrorResponse"];
+                    "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
             /** @description Validation Error */
@@ -6593,14 +5387,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_UNAVAILABLE",
-                     *         "message": "Payment provider is temporarily unavailable."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -6610,14 +5396,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_UNAVAILABLE",
-                     *         "message": "Billing webhook is not configured."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -6647,23 +5425,6 @@ export interface operations {
                     "application/json": components["schemas"]["BillingProfileResponse"];
                 };
             };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_INVALID",
-                     *         "message": "Invalid billing webhook."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["BillingErrorResponse"];
-                };
-            };
             /** @description Unauthorized */
             401: {
                 headers: {
@@ -6703,14 +5464,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_CHECKOUT_CONFLICT",
-                     *         "message": "An existing subscription or another checkout requires attention."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -6738,14 +5491,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_UNAVAILABLE",
-                     *         "message": "Payment provider is temporarily unavailable."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -6755,14 +5500,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_UNAVAILABLE",
-                     *         "message": "Billing webhook is not configured."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -6784,23 +5521,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BillingPlansResponse"];
-                };
-            };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_INVALID",
-                     *         "message": "Invalid billing webhook."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
             /** @description Unauthorized */
@@ -6831,26 +5551,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json":
-                        | components["schemas"]["AuthErrorResponse"]
-                        | components["schemas"]["BillingErrorResponse"];
-                };
-            };
-            /** @description Conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_CHECKOUT_CONFLICT",
-                     *         "message": "An existing subscription or another checkout requires attention."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["BillingErrorResponse"];
+                    "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
             /** @description Unexpected server error */
@@ -6868,14 +5569,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_UNAVAILABLE",
-                     *         "message": "Payment provider is temporarily unavailable."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -6885,14 +5578,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_UNAVAILABLE",
-                     *         "message": "Billing webhook is not configured."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -6920,23 +5605,6 @@ export interface operations {
                     "application/json": components["schemas"]["BillingSetupResponse"];
                 };
             };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_INVALID",
-                     *         "message": "Invalid billing webhook."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["BillingErrorResponse"];
-                };
-            };
             /** @description Unauthorized */
             401: {
                 headers: {
@@ -6965,9 +5633,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json":
-                        | components["schemas"]["AuthErrorResponse"]
-                        | components["schemas"]["BillingErrorResponse"];
+                    "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
             /** @description Conflict */
@@ -6976,14 +5642,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_CHECKOUT_CONFLICT",
-                     *         "message": "An existing subscription or another checkout requires attention."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -7011,14 +5669,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_UNAVAILABLE",
-                     *         "message": "Payment provider is temporarily unavailable."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -7028,14 +5678,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_UNAVAILABLE",
-                     *         "message": "Billing webhook is not configured."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -7057,23 +5699,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BillingProfileResponse"];
-                };
-            };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_INVALID",
-                     *         "message": "Invalid billing webhook."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
             /** @description Unauthorized */
@@ -7104,9 +5729,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json":
-                        | components["schemas"]["AuthErrorResponse"]
-                        | components["schemas"]["BillingErrorResponse"];
+                    "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
             /** @description Conflict */
@@ -7115,14 +5738,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_CHECKOUT_CONFLICT",
-                     *         "message": "An existing subscription or another checkout requires attention."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -7141,14 +5756,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_UNAVAILABLE",
-                     *         "message": "Payment provider is temporarily unavailable."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -7158,14 +5765,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_UNAVAILABLE",
-                     *         "message": "Billing webhook is not configured."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -7193,23 +5792,6 @@ export interface operations {
                     "application/json": components["schemas"]["BillingProfileResponse"];
                 };
             };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_INVALID",
-                     *         "message": "Invalid billing webhook."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["BillingErrorResponse"];
-                };
-            };
             /** @description Unauthorized */
             401: {
                 headers: {
@@ -7249,14 +5831,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_CHECKOUT_CONFLICT",
-                     *         "message": "An existing subscription or another checkout requires attention."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -7284,14 +5858,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_UNAVAILABLE",
-                     *         "message": "Payment provider is temporarily unavailable."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -7301,14 +5867,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_UNAVAILABLE",
-                     *         "message": "Billing webhook is not configured."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -7336,23 +5894,6 @@ export interface operations {
                     "application/json": components["schemas"]["BillingSetupResponse"];
                 };
             };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_INVALID",
-                     *         "message": "Invalid billing webhook."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["BillingErrorResponse"];
-                };
-            };
             /** @description Unauthorized */
             401: {
                 headers: {
@@ -7381,9 +5922,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json":
-                        | components["schemas"]["AuthErrorResponse"]
-                        | components["schemas"]["BillingErrorResponse"];
+                    "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
             /** @description Conflict */
@@ -7392,14 +5931,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_CHECKOUT_CONFLICT",
-                     *         "message": "An existing subscription or another checkout requires attention."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -7427,14 +5958,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_UNAVAILABLE",
-                     *         "message": "Payment provider is temporarily unavailable."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -7444,14 +5967,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_UNAVAILABLE",
-                     *         "message": "Billing webhook is not configured."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -7477,23 +5992,6 @@ export interface operations {
                     "application/json": components["schemas"]["BillingSetupStatusResponse"];
                 };
             };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_INVALID",
-                     *         "message": "Invalid billing webhook."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["BillingErrorResponse"];
-                };
-            };
             /** @description Unauthorized */
             401: {
                 headers: {
@@ -7525,23 +6023,6 @@ export interface operations {
                     "application/json":
                         | components["schemas"]["AuthErrorResponse"]
                         | components["schemas"]["BillingErrorResponse"];
-                };
-            };
-            /** @description Conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_CHECKOUT_CONFLICT",
-                     *         "message": "An existing subscription or another checkout requires attention."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
             /** @description Validation Error */
@@ -7568,14 +6049,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_UNAVAILABLE",
-                     *         "message": "Payment provider is temporarily unavailable."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -7585,14 +6058,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_UNAVAILABLE",
-                     *         "message": "Billing webhook is not configured."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -7614,23 +6079,6 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["BillingSubscriptionResponse"];
-                };
-            };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_INVALID",
-                     *         "message": "Invalid billing webhook."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
             /** @description Unauthorized */
@@ -7672,14 +6120,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_CHECKOUT_CONFLICT",
-                     *         "message": "An existing subscription or another checkout requires attention."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -7698,14 +6138,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_UNAVAILABLE",
-                     *         "message": "Payment provider is temporarily unavailable."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -7715,14 +6147,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_UNAVAILABLE",
-                     *         "message": "Billing webhook is not configured."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -7750,23 +6174,6 @@ export interface operations {
                     "application/json": components["schemas"]["BillingSubscriptionResponse"];
                 };
             };
-            /** @description Bad Request */
-            400: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_INVALID",
-                     *         "message": "Invalid billing webhook."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["BillingErrorResponse"];
-                };
-            };
             /** @description Unauthorized */
             401: {
                 headers: {
@@ -7806,14 +6213,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_CHECKOUT_CONFLICT",
-                     *         "message": "An existing subscription or another checkout requires attention."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -7841,14 +6240,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_UNAVAILABLE",
-                     *         "message": "Payment provider is temporarily unavailable."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -7858,14 +6249,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_UNAVAILABLE",
-                     *         "message": "Billing webhook is not configured."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -7874,11 +6257,20 @@ export interface operations {
     billing_webhook_api_v1_billing_webhook_post: {
         parameters: {
             query?: never;
-            header?: never;
+            header: {
+                "stripe-signature": string;
+            };
             path?: never;
             cookie?: never;
         };
-        requestBody?: never;
+        /** @description Original signed JSON event, up to 262144 bytes. Preserve the exact bytes for verification. */
+        requestBody: {
+            content: {
+                "application/json": {
+                    [key: string]: unknown;
+                };
+            };
+        };
         responses: {
             /** @description Successful Response */
             200: {
@@ -7886,9 +6278,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        [key: string]: string;
-                    };
+                    "application/json": components["schemas"]["BillingWebhookResponse"];
                 };
             };
             /** @description Bad Request */
@@ -7897,14 +6287,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_INVALID",
-                     *         "message": "Invalid billing webhook."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -7914,14 +6296,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_NOT_FOUND",
-                     *         "message": "Billing resource not found."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -7931,14 +6305,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_CHECKOUT_CONFLICT",
-                     *         "message": "An existing subscription or another checkout requires attention."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -7957,14 +6323,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_UNAVAILABLE",
-                     *         "message": "Payment provider is temporarily unavailable."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -7974,14 +6332,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "BILLING_WEBHOOK_UNAVAILABLE",
-                     *         "message": "Billing webhook is not configured."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["BillingErrorResponse"];
                 };
             };
@@ -8036,14 +6386,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "USER_NOT_FOUND",
-                     *         "message": "User not found."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -8117,14 +6459,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "USER_NOT_FOUND",
-                     *         "message": "User not found."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -8198,14 +6532,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "USER_NOT_FOUND",
-                     *         "message": "User not found."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -8279,14 +6605,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "USER_NOT_FOUND",
-                     *         "message": "User not found."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -8360,14 +6678,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "USER_NOT_FOUND",
-                     *         "message": "User not found."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -8437,14 +6747,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "USER_NOT_FOUND",
-                     *         "message": "User not found."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -8582,14 +6884,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "USER_NOT_FOUND",
-                     *         "message": "User not found."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -8663,26 +6957,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json":
-                        | components["schemas"]["AuthErrorResponse"]
-                        | components["schemas"]["InquiryErrorResponse"];
-                };
-            };
-            /** @description Conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "INQUIRY_CLOSED",
-                     *         "message": "This inquiry is closed."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["InquiryErrorResponse"];
+                    "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
             /** @description Validation Error */
@@ -8755,14 +7030,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "USER_NOT_FOUND",
-                     *         "message": "User not found."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["AuthErrorResponse"];
                 };
             };
@@ -8837,23 +7104,6 @@ export interface operations {
                     "application/json":
                         | components["schemas"]["AuthErrorResponse"]
                         | components["schemas"]["InquiryErrorResponse"];
-                };
-            };
-            /** @description Conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "INQUIRY_CLOSED",
-                     *         "message": "This inquiry is closed."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["InquiryErrorResponse"];
                 };
             };
             /** @description Validation Error */
@@ -8939,14 +7189,6 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "INQUIRY_CLOSED",
-                     *         "message": "This inquiry is closed."
-                     *       }
-                     *     }
-                     */
                     "application/json": components["schemas"]["InquiryErrorResponse"];
                 };
             };
@@ -9025,23 +7267,6 @@ export interface operations {
                     "application/json":
                         | components["schemas"]["AuthErrorResponse"]
                         | components["schemas"]["InquiryErrorResponse"];
-                };
-            };
-            /** @description Conflict */
-            409: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    /**
-                     * @example {
-                     *       "detail": {
-                     *         "error": "INQUIRY_CLOSED",
-                     *         "message": "This inquiry is closed."
-                     *       }
-                     *     }
-                     */
-                    "application/json": components["schemas"]["InquiryErrorResponse"];
                 };
             };
             /** @description Validation Error */

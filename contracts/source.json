@@ -1,7 +1,7 @@
 {
     "repository": "https://github.com/Blueprint4Agent/B4FastAPI",
-    "path": "contracts/openapi.json",
+    "path": "src/contracts/openapi.json",
     "apiVersion": "0.1.0",
-    "commit": "60808d78bcdc8f6b799b89814af59cf66a4e9fa0",
-    "note": "Adopt session-bound cookie refresh CSRF bootstrap, request header and CSRF_INVALID error from the immutable provider source commit."
+    "commit": "f631f7a0a71ea8e8bed86f147974e396eb5c9fb0",
+    "note": "Adopt the shared Swagger error examples, signed webhook inputs and CSRF bootstrap credentials."
 }
